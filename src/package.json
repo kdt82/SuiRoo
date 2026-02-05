@@ -190,6 +190,11 @@
 				"command": "suiroo.walrusGuide",
 				"title": "%command.suiroo.walrusGuide.title%",
 				"category": "SuiRoo"
+			},
+			{
+				"command": "suiroo.showCostSummary",
+				"title": "%command.suiroo.showCostSummary.title%",
+				"category": "SuiRoo"
 			}
 		],
 		"menus": {
@@ -450,6 +455,50 @@
 					"default": false,
 					"description": "%settings.debugProxy.tlsInsecure.description%",
 					"markdownDescription": "%settings.debugProxy.tlsInsecure.description%"
+				},
+				"suiroo.cost.displayCurrency": {
+					"type": "string",
+					"enum": [
+						"USD",
+						"EUR",
+						"GBP",
+						"JPY",
+						"CNY",
+						"KRW",
+						"AUD",
+						"CAD",
+						"CHF",
+						"SUI"
+					],
+					"default": "USD",
+					"description": "%settings.suiroo.cost.displayCurrency.description%"
+				},
+				"suiroo.cost.showTokenCounts": {
+					"type": "boolean",
+					"default": true,
+					"description": "%settings.suiroo.cost.showTokenCounts.description%"
+				},
+				"suiroo.cost.showCostPerMessage": {
+					"type": "boolean",
+					"default": true,
+					"description": "%settings.suiroo.cost.showCostPerMessage.description%"
+				},
+				"suiroo.cost.showSessionTotals": {
+					"type": "boolean",
+					"default": true,
+					"description": "%settings.suiroo.cost.showSessionTotals.description%"
+				},
+				"suiroo.cost.showLifetimeTotals": {
+					"type": "boolean",
+					"default": true,
+					"description": "%settings.suiroo.cost.showLifetimeTotals.description%"
+				},
+				"suiroo.cost.decimalPlaces": {
+					"type": "number",
+					"default": 4,
+					"minimum": 0,
+					"maximum": 8,
+					"description": "%settings.suiroo.cost.decimalPlaces.description%"
 				}
 			}
 		}

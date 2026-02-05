@@ -20,6 +20,9 @@ export * from "./mentor"
 // Walrus - Decentralized storage education and workflows
 export * from "./walrus"
 
+// Cost - Token usage tracking and cost calculation
+export * from "./cost"
+
 // Core types (re-export selectively to avoid conflicts)
 export type {
 	SuiNetwork,

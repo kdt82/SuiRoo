@@ -14,7 +14,13 @@ import { CodeIndexManager } from "../services/code-index/manager"
 import { importSettingsWithFeedback } from "../core/config/importExport"
 import { MdmService } from "../services/mdm/MdmService"
 import { t } from "../i18n"
-import { startWizard, runProjectDoctor, openSafetyGateSettings, showWalrusGuide } from "./suirooCommands"
+import {
+	startWizard,
+	runProjectDoctor,
+	openSafetyGateSettings,
+	showWalrusGuide,
+	showCostSummary,
+} from "./suirooCommands"
 
 /**
  * Helper to get the visible ClineProvider instance or log if not found.
@@ -202,6 +208,7 @@ const getCommandsMap = ({ context, outputChannel, provider }: RegisterCommandOpt
 	"suiroo.projectDoctor": () => runProjectDoctor(outputChannel),
 	"suiroo.safetyGate": () => openSafetyGateSettings(outputChannel),
 	"suiroo.walrusGuide": () => showWalrusGuide(outputChannel),
+	"suiroo.showCostSummary": () => showCostSummary(outputChannel),
 })
 
 export const openClineInNewTab = async ({ context, outputChannel }: Omit<RegisterCommandOptions, "provider">) => {

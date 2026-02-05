@@ -29,6 +29,7 @@
 	"command.suiroo.projectDoctor.title": "Project Doctor",
 	"command.suiroo.safetyGate.title": "Safety Gate Settings",
 	"command.suiroo.walrusGuide.title": "Walrus Guide",
+	"command.suiroo.showCostSummary.title": "Show Cost Summary",
 	"configuration.title": "SuiRoo",
 	"commands.allowedCommands.description": "Commands that can be auto-executed when 'Always approve execute operations' is enabled",
 	"commands.deniedCommands.description": "Command prefixes that will be automatically denied without asking for approval. In case of conflicts with allowed commands, the longest prefix match takes precedence. Add * to deny all commands.",
@@ -49,5 +50,11 @@
 	"settings.debug.description": "Enable debug mode to show additional buttons for viewing API conversation history and UI messages as prettified JSON in temporary files.",
 	"settings.debugProxy.enabled.description": "**Enable Debug Proxy** — Route all outbound network requests through a proxy for MITM debugging. Only active when running in debug mode (F5).",
 	"settings.debugProxy.serverUrl.description": "Proxy URL (e.g., `http://127.0.0.1:8888`). Only used when **Debug Proxy** is enabled.",
-	"settings.debugProxy.tlsInsecure.description": "Accept self-signed certificates from the proxy. **Required for MITM inspection.** ⚠️ Insecure — only use for local debugging."
+	"settings.debugProxy.tlsInsecure.description": "Accept self-signed certificates from the proxy. **Required for MITM inspection.** ⚠️ Insecure — only use for local debugging.",
+	"settings.suiroo.cost.displayCurrency.description": "Default currency for displaying costs. USD is recommended. Conversion rates are fetched live.",
+	"settings.suiroo.cost.showTokenCounts.description": "Show input/output token counts in cost summary.",
+	"settings.suiroo.cost.showCostPerMessage.description": "Show cost breakdown for each message in the session.",
+	"settings.suiroo.cost.showSessionTotals.description": "Show cumulative costs for the current chat session.",
+	"settings.suiroo.cost.showLifetimeTotals.description": "Show lifetime cost totals across all sessions.",
+	"settings.suiroo.cost.decimalPlaces.description": "Number of decimal places for cost display (0-8). Default: 4."
 }

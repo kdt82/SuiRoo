@@ -15,6 +15,16 @@ import {
 	MAIN_WIZARD_FLOW,
 	generateWalrusGuide,
 	getWalrusQuickAnswer,
+	// Cost tracking
+	formatSessionSummary,
+	formatLifetimeSummary,
+	getSession,
+	startSession,
+	getDisplayConfig,
+	setDisplayConfig,
+	getSupportedCurrencies,
+	refreshExchangeRates,
+	type SupportedCurrency,
 	type WizardQuestion,
 	type WizardOutput,
 	type WizardOption,
@@ -274,6 +284,125 @@ export async function walrusQuickAnswer(outputChannel: vscode.OutputChannel): Pr
 	if (action === "Open Full Guide") {
 		await showWalrusGuide(outputChannel)
 	}
+}
+
+/**
+ * Show cost summary for the current or lifetime sessions
+ */
+export async function showCostSummary(outputChannel: vscode.OutputChannel): Promise<void> {
+	outputChannel.appendLine("[SuiRoo] Showing cost summary...")
+
+	// Get user's preferred currency from settings
+	const config = vscode.workspace.getConfiguration("suiroo.cost")
+	const displayCurrency = config.get<SupportedCurrency>("displayCurrency") ?? "USD"
+
+	// Update display config
+	setDisplayConfig({
+		displayCurrency,
+		showTokenCounts: config.get("showTokenCounts") ?? true,
+		showCostPerMessage: config.get("showCostPerMessage") ?? true,
+		showSessionTotals: config.get("showSessionTotals") ?? true,
+		showLifetimeTotals: config.get("showLifetimeTotals") ?? true,
+		decimalPlaces: config.get("decimalPlaces") ?? 4,
+	})
+
+	// Ask what to show
+	const choice = await vscode.window.showQuickPick(
+		[
+			{
+				label: "$(graph) Lifetime Summary",
+				description: "Total costs across all sessions",
+				value: "lifetime" as const,
+			},
+			{
+				label: "$(clock) Current Session",
+				description: "Costs for the active chat session",
+				value: "session" as const,
+			},
+			{
+				label: "$(gear) Change Currency",
+				description: `Currently: ${displayCurrency}`,
+				value: "currency" as const,
+			},
+			{
+				label: "$(refresh) Refresh Exchange Rates",
+				description: "Update live currency conversion rates",
+				value: "refresh" as const,
+			},
+		],
+		{
+			title: "💰 Cost Summary",
+			placeHolder: "What would you like to see?",
+		},
+	)
+
+	if (!choice) {
+		return
+	}
+
+	if (choice.value === "currency") {
+		// Show currency picker
+		const currencies = getSupportedCurrencies()
+		const currencyItems: Array<QuickPickItemWithValue<SupportedCurrency>> = currencies.map(
+			(c: { code: SupportedCurrency; symbol: string; name: string }) => ({
+				label: `${c.symbol} ${c.code}`,
+				description: c.name,
+				value: c.code,
+			}),
+		)
+		const currencyChoice = await vscode.window.showQuickPick(currencyItems, {
+			title: "Select Display Currency",
+			placeHolder: "Choose your preferred currency",
+		})
+
+		if (currencyChoice) {
+			await config.update("displayCurrency", currencyChoice.value, vscode.ConfigurationTarget.Global)
+			vscode.window.showInformationMessage(`Currency set to ${currencyChoice.value}`)
+		}
+		return
+	}
+
+	if (choice.value === "refresh") {
+		await vscode.window.withProgress(
+			{
+				location: vscode.ProgressLocation.Notification,
+				title: "Refreshing exchange rates...",
+			},
+			async () => {
+				await refreshExchangeRates()
+			},
+		)
+		vscode.window.showInformationMessage("Exchange rates updated!")
+		return
+	}
+
+	// Generate and show the summary
+	let content: string
+
+	if (choice.value === "lifetime") {
+		content = await formatLifetimeSummary(displayCurrency)
+	} else {
+		// For session view, we need a session ID
+		// In a real implementation, this would come from the active chat
+		// For now, create/get a demo session
+		const sessionId = "current-session"
+		const session = getSession(sessionId)
+
+		if (!session) {
+			// Start a demo session if none exists
+			startSession(sessionId)
+			content = "## 💰 Current Session\n\nNo usage recorded yet. Start chatting to see costs!"
+		} else {
+			content = await formatSessionSummary(sessionId, displayCurrency)
+		}
+	}
+
+	// Show in a new document
+	const doc = await vscode.workspace.openTextDocument({
+		content,
+		language: "markdown",
+	})
+	await vscode.window.showTextDocument(doc, { preview: true })
 }
 
 // ============================================================================
