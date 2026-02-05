@@ -1,0 +1,218 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"title": "SuiRoo Registry",
+	"description": "Vetted Sui ecosystem SDKs, protocols, and tools registry",
+	"type": "object",
+	"required": ["version", "lastUpdated", "sdks", "protocols"],
+	"properties": {
+		"version": {
+			"type": "string",
+			"description": "Semantic version of the registry format"
+		},
+		"lastUpdated": {
+			"type": "string",
+			"format": "date",
+			"description": "ISO date when registry was last updated"
+		},
+		"maintainer": {
+			"type": "string",
+			"description": "Team or individual maintaining this registry"
+		},
+		"sources": {
+			"type": "object",
+			"description": "Data sources used for verification",
+			"additionalProperties": { "type": "string", "format": "uri" }
+		},
+		"sdks": {
+			"type": "object",
+			"description": "Categorized SDK entries",
+			"properties": {
+				"core": { "$ref": "#/definitions/sdkArray" },
+				"storage": { "$ref": "#/definitions/sdkArray" },
+				"defi": { "$ref": "#/definitions/sdkArray" },
+				"lending": { "$ref": "#/definitions/sdkArray" },
+				"nft": { "$ref": "#/definitions/sdkArray" },
+				"gaming": { "$ref": "#/definitions/sdkArray" }
+			},
+			"additionalProperties": { "$ref": "#/definitions/sdkArray" }
+		},
+		"protocols": {
+			"type": "object",
+			"description": "Categorized protocol entries",
+			"properties": {
+				"dex": { "$ref": "#/definitions/protocolArray" },
+				"lending": { "$ref": "#/definitions/protocolArray" },
+				"nft": { "$ref": "#/definitions/protocolArray" },
+				"bridge": { "$ref": "#/definitions/protocolArray" }
+			},
+			"additionalProperties": { "$ref": "#/definitions/protocolArray" }
+		},
+		"wallets": {
+			"type": "object",
+			"description": "Wallet information and recommendations"
+		},
+		"tools": {
+			"type": "object",
+			"description": "Development tools and utilities"
+		},
+		"licenseNotes": {
+			"type": "object",
+			"description": "License type explanations",
+			"additionalProperties": { "type": "string" }
+		},
+		"gplWarnings": {
+			"type": "array",
+			"description": "List of packages with GPL licenses that require review",
+			"items": { "type": "string" }
+		}
+	},
+	"definitions": {
+		"sdkArray": {
+			"type": "array",
+			"items": { "$ref": "#/definitions/sdkEntry" }
+		},
+		"sdkEntry": {
+			"type": "object",
+			"required": ["name", "description", "category", "npmPackages", "license", "networks", "citation"],
+			"properties": {
+				"name": {
+					"type": "string",
+					"description": "Display name of the SDK"
+				},
+				"description": {
+					"type": "string",
+					"description": "Brief description of SDK purpose and capabilities"
+				},
+				"category": {
+					"type": "string",
+					"enum": [
+						"core",
+						"wallet",
+						"identity",
+						"storage",
+						"dex",
+						"lending",
+						"nft",
+						"gaming",
+						"oracle",
+						"bridge"
+					],
+					"description": "SDK category"
+				},
+				"maintainer": {
+					"type": "string",
+					"description": "Organization or individual maintaining the SDK"
+				},
+				"npmPackages": {
+					"type": "array",
+					"items": { "type": "string" },
+					"description": "npm package names",
+					"minItems": 1
+				},
+				"repository": {
+					"type": "string",
+					"format": "uri",
+					"description": "Source code repository URL"
+				},
+				"documentation": {
+					"type": "string",
+					"format": "uri",
+					"description": "Official documentation URL"
+				},
+				"license": {
+					"type": "string",
+					"description": "SPDX license identifier"
+				},
+				"licenseFlag": {
+					"type": "string",
+					"enum": ["safe", "review", "copyleft"],
+					"description": "License compatibility flag"
+				},
+				"networks": {
+					"type": "array",
+					"items": {
+						"type": "string",
+						"enum": ["mainnet", "testnet", "devnet", "localnet"]
+					},
+					"description": "Supported Sui networks"
+				},
+				"commonTasks": {
+					"type": "array",
+					"items": { "type": "string" },
+					"description": "Common use cases and tasks"
+				},
+				"recommended": {
+					"type": "boolean",
+					"description": "Whether this SDK is recommended for most users"
+				},
+				"note": {
+					"type": "string",
+					"description": "Additional notes or warnings"
+				},
+				"citation": {
+					"type": "string",
+					"description": "Source URL for verification with license and date"
+				}
+			}
+		},
+		"protocolArray": {
+			"type": "array",
+			"items": { "$ref": "#/definitions/protocolEntry" }
+		},
+		"protocolEntry": {
+			"type": "object",
+			"required": ["name", "type", "description", "networks", "citation"],
+			"properties": {
+				"name": {
+					"type": "string",
+					"description": "Protocol name"
+				},
+				"type": {
+					"type": "string",
+					"enum": ["amm", "orderbook", "lending", "nft", "bridge", "oracle", "staking"],
+					"description": "Protocol type"
+				},
+				"description": {
+					"type": "string",
+					"description": "Brief description of protocol"
+				},
+				"website": {
+					"type": "string",
+					"format": "uri",
+					"description": "Official website"
+				},
+				"documentation": {
+					"type": "string",
+					"format": "uri",
+					"description": "Developer documentation URL"
+				},
+				"contracts": {
+					"type": "object",
+					"description": "Contract addresses by network",
+					"additionalProperties": { "type": "string" }
+				},
+				"sdkPackage": {
+					"type": "string",
+					"description": "Associated npm SDK package"
+				},
+				"networks": {
+					"type": "array",
+					"items": {
+						"type": "string",
+						"enum": ["mainnet", "testnet", "devnet", "localnet"]
+					},
+					"description": "Supported networks"
+				},
+				"features": {
+					"type": "array",
+					"items": { "type": "string" },
+					"description": "Key protocol features"
+				},
+				"citation": {
+					"type": "string",
+					"description": "Source URL for verification"
+				}
+			}
+		}
+	}
+}

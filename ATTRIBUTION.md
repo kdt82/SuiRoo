@@ -4,6 +4,14 @@
 
 SuiRoo is a fork of [Roo Code](https://github.com/RooCodeInc/Roo-Code), enhanced specifically for the Sui blockchain ecosystem.
 
+### Developer
+
+**@KylesCoins**
+
+- Telegram: [@KylesCoins](https://t.me/KylesCoins)
+- X/Twitter: [@KylesCoins](https://x.com/KylesCoins)
+- GitHub: [@kdt82](https://github.com/kdt82)
+
 ---
 
 ## Original Work: Roo Code
@@ -26,7 +34,7 @@ Roo Code is itself built upon [Cline](https://github.com/cline/cline) (formerly 
 
 ## SuiRoo Additions
 
-SuiRoo extends Roo Code with:
+SuiRoo extends Roo Code with Sui-specific features developed by [@KylesCoins](https://x.com/KylesCoins):
 
 - **Sui-Native Wizard**: Guided project setup for Sui Move development
 - **Safety Gate**: Explicit confirmation for risky operations (transactions, key access, publishing)
@@ -34,6 +42,8 @@ SuiRoo extends Roo Code with:
 - **Walrus Integration**: Education and tooling for Walrus decentralized storage
 - **Cost Tracking**: Real-time model usage cost tracking with provider-agnostic pricing
 - **Sui Ecosystem Registry**: Curated metadata for SDKs, DEXs, and DeFi integrations
+
+See [docs/SUIROO.md](./docs/SUIROO.md) for comprehensive documentation.
 
 ---
 

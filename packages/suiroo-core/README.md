@@ -2,6 +2,8 @@
 
 Core library for SuiRoo - the Sui-centric AI development assistant.
 
+**Developer**: [@KylesCoins](https://x.com/KylesCoins) • [Telegram](https://t.me/KylesCoins) • [GitHub](https://github.com/kdt82)
+
 ## Modules
 
 ### Safety Gate (`./safety`)
@@ -85,3 +87,9 @@ pnpm check-types
 ## License
 
 Apache-2.0 - See [LICENSE](../../LICENSE)
+
+## Credits
+
+Built by [@KylesCoins](https://x.com/KylesCoins) as part of the [SuiRoo](https://github.com/kdt82/suiroo) project.
+
+Based on [Roo Code](https://github.com/RooCodeInc/Roo-Code) (Apache-2.0).

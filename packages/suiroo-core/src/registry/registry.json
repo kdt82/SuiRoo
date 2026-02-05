@@ -1,0 +1,434 @@
+{
+	"$schema": "./registry-schema.json",
+	"version": "1.0.0",
+	"lastUpdated": "2026-02-05",
+	"maintainer": "SuiRoo Team",
+	"sources": {
+		"npm": "https://www.npmjs.com",
+		"github": "https://github.com",
+		"sui_docs": "https://docs.sui.io",
+		"sdk_docs": "https://sdk.mystenlabs.com"
+	},
+	"sdks": {
+		"core": [
+			{
+				"name": "Sui TypeScript SDK",
+				"description": "Official TypeScript SDK for interacting with the Sui blockchain. Supports gRPC (recommended), GraphQL, and JSON RPC.",
+				"category": "core",
+				"maintainer": "Mysten Labs",
+				"npmPackages": ["@mysten/sui"],
+				"repository": "https://github.com/MystenLabs/ts-sdks",
+				"documentation": "https://sdk.mystenlabs.com/typescript",
+				"license": "Apache-2.0",
+				"licenseFlag": "safe",
+				"networks": ["mainnet", "testnet", "devnet", "localnet"],
+				"commonTasks": [
+					"Connect to Sui network",
+					"Query blockchain data",
+					"Build and sign transactions",
+					"Transfer SUI and objects",
+					"Call Move functions",
+					"Publish packages"
+				],
+				"recommended": true,
+				"citation": "https://www.npmjs.com/package/@mysten/sui (Apache-2.0, verified 2026-02-05)"
+			},
+			{
+				"name": "dApp Kit",
+				"description": "React components and hooks for Sui dApp development. Provides wallet connection, query hooks, and pre-built UI components.",
+				"category": "wallet",
+				"maintainer": "Mysten Labs",
+				"npmPackages": ["@mysten/dapp-kit"],
+				"repository": "https://github.com/MystenLabs/ts-sdks",
+				"documentation": "https://sdk.mystenlabs.com/dapp-kit",
+				"license": "Apache-2.0",
+				"licenseFlag": "safe",
+				"networks": ["mainnet", "testnet", "devnet", "localnet"],
+				"commonTasks": [
+					"Connect wallets (Slush, Nightly, Phantom, etc.)",
+					"Manage wallet state",
+					"Make RPC calls with React hooks",
+					"Display wallet UI components"
+				],
+				"recommended": true,
+				"citation": "https://www.npmjs.com/package/@mysten/dapp-kit (Apache-2.0, verified 2026-02-05)"
+			},
+			{
+				"name": "zkLogin SDK",
+				"description": "SDK for implementing zkLogin authentication using OAuth providers (Google, Facebook, Apple, etc.).",
+				"category": "identity",
+				"maintainer": "Mysten Labs",
+				"npmPackages": ["@mysten/zklogin"],
+				"repository": "https://github.com/MystenLabs/ts-sdks",
+				"documentation": "https://docs.sui.io/concepts/cryptography/zklogin",
+				"license": "Apache-2.0",
+				"licenseFlag": "safe",
+				"networks": ["mainnet", "testnet", "devnet"],
+				"commonTasks": [
+					"Generate zkLogin proofs",
+					"Authenticate with OAuth providers",
+					"Create zkLogin addresses",
+					"Sign transactions with zkLogin"
+				],
+				"recommended": true,
+				"citation": "https://docs.sui.io/concepts/cryptography/zklogin (Apache-2.0)"
+			},
+			{
+				"name": "BCS Library",
+				"description": "Binary Canonical Serialization library for Move types. Essential for encoding/decoding transaction arguments.",
+				"category": "core",
+				"maintainer": "Mysten Labs",
+				"npmPackages": ["@mysten/bcs"],
+				"repository": "https://github.com/MystenLabs/ts-sdks",
+				"documentation": "https://sdk.mystenlabs.com/bcs",
+				"license": "Apache-2.0",
+				"licenseFlag": "safe",
+				"networks": ["mainnet", "testnet", "devnet", "localnet"],
+				"commonTasks": ["Serialize Move structs", "Deserialize on-chain data", "Encode transaction arguments"],
+				"recommended": true,
+				"citation": "https://sdk.mystenlabs.com/bcs (Apache-2.0)"
+			},
+			{
+				"name": "Kiosk SDK",
+				"description": "SDK for working with Sui Kiosk, the NFT trading standard on Sui.",
+				"category": "nft",
+				"maintainer": "Mysten Labs",
+				"npmPackages": ["@mysten/kiosk"],
+				"repository": "https://github.com/MystenLabs/ts-sdks",
+				"documentation": "https://docs.sui.io/standards/kiosk",
+				"license": "Apache-2.0",
+				"licenseFlag": "safe",
+				"networks": ["mainnet", "testnet", "devnet"],
+				"commonTasks": ["Create kiosks", "List NFTs for sale", "Purchase NFTs", "Manage transfer policies"],
+				"recommended": true,
+				"citation": "https://docs.sui.io/standards/kiosk (Apache-2.0)"
+			}
+		],
+		"storage": [
+			{
+				"name": "Walrus SDK",
+				"description": "SDK for interacting with Walrus decentralized storage. Store and retrieve blobs with cryptographic proofs.",
+				"category": "storage",
+				"maintainer": "Mysten Labs",
+				"npmPackages": ["@mysten/walrus"],
+				"repository": "https://github.com/MystenLabs/walrus",
+				"documentation": "https://docs.walrus.site",
+				"license": "Apache-2.0",
+				"licenseFlag": "safe",
+				"networks": ["mainnet", "testnet"],
+				"commonTasks": ["Store blobs", "Read blobs by ID", "List stored blobs", "Manage blob metadata"],
+				"recommended": true,
+				"citation": "https://docs.walrus.site (Apache-2.0)"
+			}
+		],
+		"defi": [
+			{
+				"name": "DeepBook SDK",
+				"description": "Official TypeScript SDK for DeepBookV3, the native Sui order book protocol. Supports market/limit orders and liquidity management.",
+				"category": "dex",
+				"maintainer": "Mysten Labs",
+				"npmPackages": ["@mysten/deepbook"],
+				"repository": "https://github.com/MystenLabs/deepbookv3",
+				"documentation": "https://docs.sui.io/standards/deepbook",
+				"license": "Apache-2.0",
+				"licenseFlag": "safe",
+				"networks": ["mainnet", "testnet", "devnet"],
+				"commonTasks": [
+					"Place market orders",
+					"Place limit orders",
+					"Cancel orders",
+					"Query order book depth",
+					"Manage liquidity positions"
+				],
+				"recommended": true,
+				"citation": "https://www.npmjs.com/package/@mysten/deepbook (Apache-2.0, verified 2026-02-05)"
+			},
+			{
+				"name": "Cetus CLMM SDK",
+				"description": "SDK for Cetus Protocol, a concentrated liquidity DEX on Sui. Supports swaps, liquidity provision, and pool management.",
+				"category": "dex",
+				"maintainer": "Cetus Protocol",
+				"npmPackages": ["@cetusprotocol/cetus-sui-clmm-sdk"],
+				"repository": "https://github.com/CetusProtocol/cetus-clmm-sui-sdk",
+				"documentation": "https://cetus-1.gitbook.io/cetus-developer-docs/developer/dev-overview",
+				"license": "Apache-2.0",
+				"licenseFlag": "safe",
+				"networks": ["mainnet", "testnet"],
+				"commonTasks": [
+					"Swap tokens",
+					"Create liquidity pools",
+					"Add/remove liquidity",
+					"Query pool state",
+					"Calculate price impact"
+				],
+				"recommended": true,
+				"citation": "https://github.com/CetusProtocol/cetus-clmm-sui-sdk (Apache-2.0, verified 2026-02-05)"
+			},
+			{
+				"name": "Turbos CLMM SDK",
+				"description": "SDK for Turbos Finance, a concentrated liquidity DEX with advanced trading features.",
+				"category": "dex",
+				"maintainer": "Turbos Finance",
+				"npmPackages": ["turbos-clmm-sdk"],
+				"repository": "https://github.com/turbos-finance/turbos-clmm-sdk",
+				"documentation": "https://docs.turbos.finance",
+				"license": "MIT",
+				"licenseFlag": "safe",
+				"networks": ["mainnet", "testnet"],
+				"commonTasks": ["Swap tokens", "Compute swap results", "Manage positions", "Query pool data"],
+				"recommended": true,
+				"citation": "https://www.npmjs.com/package/turbos-clmm-sdk (MIT, verified 2026-02-05)"
+			},
+			{
+				"name": "Aftermath SDK",
+				"description": "SDK for Aftermath Finance protocols including AMM pools, liquid staking (afSUI), farms, and smart order routing.",
+				"category": "dex",
+				"maintainer": "Aftermath Finance",
+				"npmPackages": ["aftermath-ts-sdk"],
+				"repository": "https://github.com/AftermathFinance/aftermath-ts-sdk",
+				"documentation": "https://docs.aftermath.finance/developers/aftermath-ts-sdk",
+				"license": "Apache-2.0",
+				"licenseFlag": "safe",
+				"networks": ["mainnet", "testnet"],
+				"commonTasks": [
+					"Swap tokens with optimal routing",
+					"Liquid staking (SUI → afSUI)",
+					"Yield farming",
+					"Add/remove pool liquidity",
+					"Dollar-cost averaging (DCA)"
+				],
+				"recommended": true,
+				"citation": "https://www.npmjs.com/package/aftermath-ts-sdk (Apache-2.0, verified 2026-02-05)"
+			},
+			{
+				"name": "Kriya DEX SDK",
+				"description": "SDK for Kriya Finance DEX supporting swaps, liquidity provision, and limit orders.",
+				"category": "dex",
+				"maintainer": "Kriya Finance",
+				"npmPackages": ["kriya-dex-sdk"],
+				"repository": "https://github.com/KriyaFi/kriya-sdk",
+				"documentation": "https://docs.kriya.finance",
+				"license": "ISC",
+				"licenseFlag": "safe",
+				"networks": ["mainnet"],
+				"commonTasks": ["Swap tokens", "Add liquidity", "Remove liquidity", "Query pool prices"],
+				"recommended": false,
+				"citation": "https://www.npmjs.com/package/kriya-dex-sdk (ISC, verified 2026-02-05)"
+			}
+		],
+		"lending": [
+			{
+				"name": "NAVI Protocol SDK",
+				"description": "SDK for NAVI Protocol, the largest lending/borrowing protocol on Sui. Includes lending, DEX aggregation, and cross-chain bridging.",
+				"category": "lending",
+				"maintainer": "NAVI Protocol",
+				"npmPackages": [
+					"navi-sdk",
+					"@navi-protocol/lending-sdk",
+					"@navi-protocol/aggregator-sdk",
+					"@navi-protocol/bridge-sdk"
+				],
+				"repository": "https://github.com/naviprotocol/naviprotocol-monorepo",
+				"documentation": "https://sdk.naviprotocol.io",
+				"license": "Apache-2.0",
+				"licenseFlag": "safe",
+				"networks": ["mainnet"],
+				"commonTasks": [
+					"Deposit assets",
+					"Borrow assets",
+					"Repay loans",
+					"Liquidate positions",
+					"Flash loans",
+					"DEX aggregation",
+					"Cross-chain bridging"
+				],
+				"recommended": true,
+				"note": "Legacy navi-sdk is deprecated. Use new modular packages: @navi-protocol/lending-sdk, @navi-protocol/aggregator-sdk, @navi-protocol/bridge-sdk",
+				"citation": "https://github.com/naviprotocol/navi-sdk (Apache-2.0, verified 2026-02-05)"
+			}
+		]
+	},
+	"protocols": {
+		"dex": [
+			{
+				"name": "DeepBook",
+				"type": "orderbook",
+				"description": "Native Sui order book protocol (CLOB) with DEEP token for fee discounts.",
+				"website": "https://deepbook.tech",
+				"documentation": "https://docs.sui.io/standards/deepbook",
+				"contracts": {
+					"mainnet": "0xdee9",
+					"testnet": "0xdee9",
+					"devnet": "0xdee9"
+				},
+				"sdkPackage": "@mysten/deepbook",
+				"networks": ["mainnet", "testnet", "devnet"],
+				"features": ["Market orders", "Limit orders", "DEEP token staking", "Maker rebates"],
+				"citation": "https://docs.sui.io/standards/deepbook"
+			},
+			{
+				"name": "Cetus",
+				"type": "amm",
+				"description": "Concentrated liquidity DEX with advanced position management.",
+				"website": "https://cetus.zone",
+				"documentation": "https://cetus-1.gitbook.io/cetus-docs",
+				"contracts": {
+					"mainnet": "0x1eabed72c53feb3805120a081dc15963c204dc8d091542592abaf7a35689b2fb",
+					"testnet": "verify-on-explorer"
+				},
+				"sdkPackage": "@cetusprotocol/cetus-sui-clmm-sdk",
+				"networks": ["mainnet", "testnet"],
+				"features": ["Concentrated liquidity", "Range orders", "Multi-hop swaps"],
+				"citation": "https://cetus-1.gitbook.io/cetus-developer-docs"
+			},
+			{
+				"name": "Turbos Finance",
+				"type": "amm",
+				"description": "Concentrated liquidity DEX with NFT position management.",
+				"website": "https://turbos.finance",
+				"documentation": "https://docs.turbos.finance",
+				"contracts": {
+					"mainnet": "verify-on-explorer",
+					"testnet": "verify-on-explorer"
+				},
+				"sdkPackage": "turbos-clmm-sdk",
+				"networks": ["mainnet", "testnet"],
+				"features": ["Concentrated liquidity", "Position NFTs", "Fee tiers"],
+				"citation": "https://docs.turbos.finance"
+			},
+			{
+				"name": "Aftermath Finance",
+				"type": "amm",
+				"description": "Multi-product DeFi suite with AMM, liquid staking, and smart routing.",
+				"website": "https://aftermath.finance",
+				"documentation": "https://docs.aftermath.finance",
+				"contracts": {
+					"mainnet": "verify-on-explorer"
+				},
+				"sdkPackage": "aftermath-ts-sdk",
+				"networks": ["mainnet", "testnet"],
+				"features": ["Multi-asset pools", "Liquid staking (afSUI)", "Smart router", "Yield farms", "DCA"],
+				"citation": "https://docs.aftermath.finance/developers/aftermath-ts-sdk"
+			},
+			{
+				"name": "Kriya Finance",
+				"type": "amm",
+				"description": "One-stop DeFi protocol with AMM, limit orders, and perpetuals.",
+				"website": "https://kriya.finance",
+				"documentation": "https://docs.kriya.finance",
+				"contracts": {
+					"mainnet": "verify-on-explorer"
+				},
+				"sdkPackage": "kriya-dex-sdk",
+				"networks": ["mainnet"],
+				"features": ["AMM swaps", "Limit orders", "Strategy vaults", "Perpetuals"],
+				"citation": "https://docs.kriya.finance"
+			}
+		],
+		"lending": [
+			{
+				"name": "NAVI Protocol",
+				"type": "lending",
+				"description": "Leading lending/borrowing protocol on Sui with DEX aggregation and bridging.",
+				"website": "https://naviprotocol.io",
+				"documentation": "https://sdk.naviprotocol.io",
+				"contracts": {
+					"mainnet": "verify-on-explorer"
+				},
+				"sdkPackage": "@navi-protocol/lending-sdk",
+				"networks": ["mainnet"],
+				"features": ["Deposit/borrow", "Flash loans", "Liquidations", "Oracle integration", "DEX aggregation"],
+				"citation": "https://naviprotocol.gitbook.io/navi-protocol-docs"
+			},
+			{
+				"name": "Scallop",
+				"type": "lending",
+				"description": "Lending and borrowing protocol with interest-bearing tokens.",
+				"website": "https://scallop.io",
+				"documentation": "https://docs.scallop.io",
+				"contracts": {
+					"mainnet": "verify-on-explorer"
+				},
+				"networks": ["mainnet"],
+				"features": ["Deposit/borrow", "Flash loans", "Collateral management"],
+				"citation": "https://docs.scallop.io"
+			}
+		]
+	},
+	"wallets": {
+		"recommended": [
+			{
+				"name": "Slush",
+				"description": "Feature-rich Sui wallet with zkLogin support.",
+				"website": "https://slush.app",
+				"type": "browser-extension",
+				"features": ["zkLogin", "Hardware wallet support", "Multi-account"],
+				"citation": "https://slush.app"
+			},
+			{
+				"name": "Nightly",
+				"description": "Multi-chain wallet with Sui support.",
+				"website": "https://nightly.app",
+				"type": "browser-extension",
+				"features": ["Multi-chain", "Hardware wallet support"],
+				"citation": "https://nightly.app"
+			},
+			{
+				"name": "Phantom",
+				"description": "Popular multi-chain wallet with Sui integration.",
+				"website": "https://phantom.app",
+				"type": "browser-extension",
+				"features": ["Multi-chain", "Mobile app", "NFT gallery"],
+				"citation": "https://phantom.app"
+			}
+		],
+		"zkLogin": {
+			"description": "Native Sui authentication using OAuth providers. No wallet extension needed.",
+			"documentation": "https://docs.sui.io/concepts/cryptography/zklogin",
+			"supportedProviders": ["Google", "Facebook", "Apple", "Twitch", "Microsoft", "Kakao"],
+			"citation": "https://docs.sui.io/concepts/cryptography/zklogin"
+		}
+	},
+	"tools": {
+		"cli": [
+			{
+				"name": "Sui CLI",
+				"description": "Official command-line interface for Sui development.",
+				"installCommand": "cargo install sui",
+				"documentation": "https://docs.sui.io/references/cli",
+				"license": "Apache-2.0",
+				"citation": "https://docs.sui.io/references/cli"
+			},
+			{
+				"name": "Walrus CLI",
+				"description": "CLI for interacting with Walrus decentralized storage.",
+				"documentation": "https://docs.walrus.site/walrus-cli",
+				"license": "Apache-2.0",
+				"citation": "https://docs.walrus.site"
+			}
+		],
+		"explorers": [
+			{
+				"name": "SuiVision",
+				"website": "https://suivision.xyz",
+				"networks": ["mainnet", "testnet", "devnet"],
+				"citation": "https://suivision.xyz"
+			},
+			{
+				"name": "SuiScan",
+				"website": "https://suiscan.xyz",
+				"networks": ["mainnet", "testnet", "devnet"],
+				"citation": "https://suiscan.xyz"
+			}
+		]
+	},
+	"licenseNotes": {
+		"Apache-2.0": "Permissive license, safe for commercial use. Requires attribution.",
+		"MIT": "Permissive license, safe for commercial use.",
+		"ISC": "Permissive license similar to MIT, safe for commercial use.",
+		"GPL-3.0": "Copyleft license - CAUTION: requires derivative works to be GPL. Flag for review.",
+		"LGPL-3.0": "Library exception to GPL - can link without copyleft if not modifying library.",
+		"BUSL-1.1": "Business Source License - may have commercial restrictions. Review terms carefully."
+	},
+	"gplWarnings": []
+}

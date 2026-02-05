@@ -1,43 +1,178 @@
 <p align="center">
-  <a href="https://marketplace.visualstudio.com/items?itemName=RooVeterinaryInc.roo-cline"><img src="https://img.shields.io/badge/VS_Code_Marketplace-007ACC?style=flat&logo=visualstudiocode&logoColor=white" alt="VS Code Marketplace"></a>
-  <a href="https://x.com/roocode"><img src="https://img.shields.io/badge/roocode-000000?style=flat&logo=x&logoColor=white" alt="X"></a>
-  <a href="https://youtube.com/@roocodeyt?feature=shared"><img src="https://img.shields.io/badge/YouTube-FF0000?style=flat&logo=youtube&logoColor=white" alt="YouTube"></a>
-  <a href="https://discord.gg/roocode"><img src="https://img.shields.io/badge/Join%20Discord-5865F2?style=flat&logo=discord&logoColor=white" alt="Join Discord"></a>
-  <a href="https://www.reddit.com/r/RooCode/"><img src="https://img.shields.io/badge/Join%20r%2FRooCode-FF4500?style=flat&logo=reddit&logoColor=white" alt="Join r/RooCode"></a>
+  <img src="src/assets/icons/icon.png" width="128" height="128" alt="SuiRoo Logo">
 </p>
+
+<h1 align="center">SuiRoo</h1>
+
 <p align="center">
-  <em>Get help fast → <a href="https://discord.gg/roocode">Join Discord</a> • Prefer async? → <a href="https://www.reddit.com/r/RooCode/">Join r/RooCode</a></em>
+  <strong>🦘 Sui-Native AI Development Assistant</strong>
 </p>
 
-# Roo Code
+<p align="center">
+  <a href="https://github.com/kdt82/suiroo"><img src="https://img.shields.io/badge/GitHub-kdt82%2Fsuiroo-181717?style=flat&logo=github" alt="GitHub"></a>
+  <a href="https://x.com/KylesCoins"><img src="https://img.shields.io/badge/@KylesCoins-000000?style=flat&logo=x&logoColor=white" alt="X"></a>
+  <a href="https://t.me/KylesCoins"><img src="https://img.shields.io/badge/Telegram-@KylesCoins-26A5E4?style=flat&logo=telegram&logoColor=white" alt="Telegram"></a>
+  <img src="https://img.shields.io/badge/License-Apache%202.0-blue.svg" alt="License">
+</p>
 
-> Your AI-Powered Dev Team, Right in Your Editor
-
-<details>
-  <summary>🌐 Available languages</summary>
-
-- [English](README.md)
-- [Català](locales/ca/README.md)
-- [Deutsch](locales/de/README.md)
-- [Español](locales/es/README.md)
-- [Français](locales/fr/README.md)
-- [हिंदी](locales/hi/README.md)
-- [Bahasa Indonesia](locales/id/README.md)
-- [Italiano](locales/it/README.md)
-- [日本語](locales/ja/README.md)
-- [한국어](locales/ko/README.md)
-- [Nederlands](locales/nl/README.md)
-- [Polski](locales/pl/README.md)
-- [Português (BR)](locales/pt-BR/README.md)
-- [Русский](locales/ru/README.md)
-- [Türkçe](locales/tr/README.md)
-- [Tiếng Việt](locales/vi/README.md)
-- [简体中文](locales/zh-CN/README.md)
-- [繁體中文](locales/zh-TW/README.md)
-- ...
-      </details>
+<p align="center">
+  <em>A wizard-first AI agent for Sui developers • Built on <a href="https://github.com/RooCodeInc/Roo-Code">Roo Code</a></em>
+</p>
 
 ---
+
+## 🦘 What is SuiRoo?
+
+SuiRoo is a specialized fork of [Roo Code](https://github.com/RooCodeInc/Roo-Code), enhanced specifically for the **Sui blockchain ecosystem**. It provides wizard-guided project setup, safety confirmations, and best-practice teaching for Sui Move developers.
+
+### Key Features
+
+| Feature                 | Description                                  |
+| ----------------------- | -------------------------------------------- |
+| 🧙 **Wizard**           | Guided project setup with friendly questions |
+| 🛡️ **Safety Gate**      | Explicit confirmation for risky operations   |
+| 🩺 **Project Doctor**   | Health checks and best-practice guidance     |
+| 🦭 **Walrus Education** | Learn and use decentralized storage          |
+| 💰 **Cost Tracking**    | Real-time AI model usage costs               |
+| 📦 **SDK Registry**     | Curated Sui ecosystem packages               |
+
+---
+
+## 🚀 Quick Start
+
+### Prerequisites
+
+- VS Code 1.84.0+
+- Node.js 20.x LTS
+- pnpm (recommended)
+
+### Installation
+
+```bash
+# Clone the repository
+git clone https://github.com/kdt82/suiroo.git
+cd suiroo
+
+# Install dependencies
+pnpm install
+
+# Build
+pnpm build
+
+# Run (press F5 in VS Code)
+```
+
+### First Steps
+
+1. Open a Sui Move project (or empty folder)
+2. Click the SuiRoo icon in the Activity Bar
+3. Run **"SuiRoo: Start Wizard"** to begin
+
+---
+
+## 🧙 The Wizard
+
+SuiRoo asks friendly questions to understand your project:
+
+- **What are you building?** (DeFi, NFT, Gaming, Storage)
+- **How deep on-chain?** (Light, Medium, Heavy)
+- **Identity approach?** (zkLogin, Wallet-only)
+- **Deployment targets?** (Cloudflare, Vercel, self-hosted)
+
+And generates:
+
+- Plain-English project plan
+- Recommended tech stack
+- Move architecture suggestions
+- Infrastructure checklist
+
+---
+
+## 🛡️ Safety Gate
+
+Every risky operation requires explicit confirmation:
+
+- ✅ Mainnet publish
+- ✅ Transaction signing
+- ✅ Private key access
+- ✅ Shell commands
+- ✅ Bulk file edits
+
+```
+⚠️ Safety Gate: Publish to mainnet?
+
+Package: my_defi_app
+Network: mainnet
+
+This action is irreversible.
+
+[Cancel] [Confirm]
+```
+
+---
+
+## 📦 SDK Registry
+
+Curated and vetted Sui ecosystem packages:
+
+### Core (Mysten Labs)
+
+- `@mysten/sui` - TypeScript SDK
+- `@mysten/dapp-kit` - React components
+- `@mysten/zklogin` - zkLogin auth
+- `@mysten/walrus` - Walrus storage
+- `@mysten/deepbook` - DeepBook DEX
+
+### DeFi
+
+- `@cetusprotocol/cetus-sui-clmm-sdk` - Cetus DEX
+- `turbos-clmm-sdk` - Turbos Finance
+- `aftermath-ts-sdk` - Aftermath Finance
+- `@navi-protocol/lending-sdk` - NAVI Protocol
+
+All packages verified with permissive licenses (Apache-2.0, MIT, ISC). No GPL.
+
+---
+
+## 📚 Documentation
+
+- **[Full Documentation](docs/SUIROO.md)** - Comprehensive guide
+- **[Attribution](ATTRIBUTION.md)** - Credits and licensing
+- **[Security Policy](SECURITY.md)** - Reporting vulnerabilities
+- **[Contributing](CONTRIBUTING.md)** - How to contribute
+
+---
+
+## 🙏 Credits
+
+SuiRoo is built on the excellent work of:
+
+- **[Roo Code](https://github.com/RooCodeInc/Roo-Code)** - The AI-powered coding assistant
+- **[Cline](https://github.com/cline/cline)** - The original Claude Dev extension
+- **[Mysten Labs](https://mystenlabs.com)** - Sui blockchain and SDKs
+
+---
+
+## 👤 Developer
+
+**@KylesCoins**
+
+- 🐦 X/Twitter: [@KylesCoins](https://x.com/KylesCoins)
+- 💬 Telegram: [@KylesCoins](https://t.me/KylesCoins)
+- 🐙 GitHub: [@kdt82](https://github.com/kdt82)
+
+---
+
+## 📄 License
+
+[Apache 2.0](./LICENSE) - Same as Roo Code
+
+SuiRoo is an independent project. Not affiliated with Roo Code, Inc., Mysten Labs, or the Sui Foundation.
+
+---
+
+<details>
+<summary>📖 Original Roo Code README</summary>
 
 ## What Can Roo Code Do For YOU?
 
@@ -66,10 +201,10 @@ Learn more: [Using Modes](https://docs.roocode.com/basic-usage/using-modes) • 
 
 <div align="center">
 
-|                                                                                                                                                                           |                                                                                                                                                                            |                                                                                                                                                                         |
-| :-----------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
-| <a href="https://www.youtube.com/watch?v=Mcq3r1EPZ-4"><img src="https://img.youtube.com/vi/Mcq3r1EPZ-4/maxresdefault.jpg" width="100%"></a><br><b>Installing Roo Code</b> | <a href="https://www.youtube.com/watch?v=ZBML8h5cCgo"><img src="https://img.youtube.com/vi/ZBML8h5cCgo/maxresdefault.jpg" width="100%"></a><br><b>Configuring Profiles</b> | <a href="https://www.youtube.com/watch?v=r1bpod1VWhg"><img src="https://img.youtube.com/vi/r1bpod1VWhg/maxresdefault.jpg" width="100%"></a><br><b>Codebase Indexing</b> |
-|    <a href="https://www.youtube.com/watch?v=iiAv1eKOaxk"><img src="https://img.youtube.com/vi/iiAv1eKOaxk/maxresdefault.jpg" width="100%"></a><br><b>Custom Modes</b>     |     <a href="https://www.youtube.com/watch?v=Ho30nyY332E"><img src="https://img.youtube.com/vi/Ho30nyY332E/maxresdefault.jpg" width="100%"></a><br><b>Checkpoints</b>      |    <a href="https://www.youtube.com/watch?v=HmnNSasv7T8"><img src="https://img.youtube.com/vi/HmnNSasv7T8/maxresdefault.jpg" width="100%"></a><br><b>Context Management</b>     |
+|                                                                                                                                                                           |                                                                                                                                                                            |                                                                                                                                                                          |
+| :-----------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
+| <a href="https://www.youtube.com/watch?v=Mcq3r1EPZ-4"><img src="https://img.youtube.com/vi/Mcq3r1EPZ-4/maxresdefault.jpg" width="100%"></a><br><b>Installing Roo Code</b> | <a href="https://www.youtube.com/watch?v=ZBML8h5cCgo"><img src="https://img.youtube.com/vi/ZBML8h5cCgo/maxresdefault.jpg" width="100%"></a><br><b>Configuring Profiles</b> | <a href="https://www.youtube.com/watch?v=r1bpod1VWhg"><img src="https://img.youtube.com/vi/r1bpod1VWhg/maxresdefault.jpg" width="100%"></a><br><b>Codebase Indexing</b>  |
+|    <a href="https://www.youtube.com/watch?v=iiAv1eKOaxk"><img src="https://img.youtube.com/vi/iiAv1eKOaxk/maxresdefault.jpg" width="100%"></a><br><b>Custom Modes</b>     |     <a href="https://www.youtube.com/watch?v=Ho30nyY332E"><img src="https://img.youtube.com/vi/Ho30nyY332E/maxresdefault.jpg" width="100%"></a><br><b>Checkpoints</b>      | <a href="https://www.youtube.com/watch?v=HmnNSasv7T8"><img src="https://img.youtube.com/vi/HmnNSasv7T8/maxresdefault.jpg" width="100%"></a><br><b>Context Management</b> |
 
 </div>
 <p align="center">
@@ -174,3 +309,6 @@ We love community contributions! Get started by reading our [CONTRIBUTING.md](CO
 ---
 
 **Enjoy Roo Code!** Whether you keep it on a short leash or let it roam autonomously, we can’t wait to see what you build. If you have questions or feature ideas, drop by our [Reddit community](https://www.reddit.com/r/RooCode/) or [Discord](https://discord.gg/roocode). Happy coding!
+< / d e t a i l s > 
+ 
+ 

@@ -4,7 +4,8 @@
 	"description": "Core library for SuiRoo - Sui-centric AI development assistant",
 	"license": "Apache-2.0",
 	"author": {
-		"name": "SuiRoo Contributors"
+		"name": "@KylesCoins",
+		"url": "https://x.com/KylesCoins"
 	},
 	"repository": {
 		"type": "git",
