@@ -1,12 +1,12 @@
 {
-	"name": "roo-cline",
+	"name": "suiroo",
 	"displayName": "%extension.displayName%",
 	"description": "%extension.description%",
-	"publisher": "RooVeterinaryInc",
-	"version": "3.46.2",
+	"publisher": "kdt82",
+	"version": "0.1.0",
 	"icon": "assets/icons/icon.png",
 	"galleryBanner": {
-		"color": "#617A91",
+		"color": "#4DA2FF",
 		"theme": "dark"
 	},
 	"engines": {
@@ -14,13 +14,13 @@
 		"node": "20.19.2"
 	},
 	"author": {
-		"name": "Roo Code"
+		"name": "SuiRoo Contributors"
 	},
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/RooCodeInc/Roo-Code"
+		"url": "https://github.com/kdt82/suiroo"
 	},
-	"homepage": "https://roocode.com",
+	"homepage": "https://github.com/kdt82/suiroo",
 	"categories": [
 		"AI",
 		"Chat",
@@ -30,20 +30,21 @@
 		"Testing"
 	],
 	"keywords": [
+		"sui",
+		"move",
+		"blockchain",
+		"web3",
+		"walrus",
+		"mysten",
 		"cline",
 		"claude",
-		"dev",
 		"mcp",
-		"openrouter",
 		"coding",
 		"agent",
 		"autonomous",
-		"chatgpt",
-		"sonnet",
 		"ai",
-		"llama",
-		"roo code",
-		"roocode"
+		"suiroo",
+		"roo code"
 	],
 	"activationEvents": [
 		"onLanguage",
@@ -169,6 +170,21 @@
 				"command": "roo-cline.toggleAutoApprove",
 				"title": "%command.toggleAutoApprove.title%",
 				"category": "%configuration.title%"
+			},
+			{
+				"command": "suiroo.startWizard",
+				"title": "%command.suiroo.startWizard.title%",
+				"category": "SuiRoo"
+			},
+			{
+				"command": "suiroo.projectDoctor",
+				"title": "%command.suiroo.projectDoctor.title%",
+				"category": "SuiRoo"
+			},
+			{
+				"command": "suiroo.safetyGate",
+				"title": "%command.suiroo.safetyGate.title%",
+				"category": "SuiRoo"
 			}
 		],
 		"menus": {
@@ -540,7 +556,8 @@
 		"web-tree-sitter": "^0.25.6",
 		"workerpool": "^9.2.0",
 		"yaml": "^2.8.0",
-		"zod": "3.25.76"
+		"zod": "3.25.76",
+		"@suiroo/core": "workspace:^"
 	},
 	"devDependencies": {
 		"@ai-sdk/openai-compatible": "^1.0.0",

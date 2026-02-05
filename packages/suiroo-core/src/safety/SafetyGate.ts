@@ -103,6 +103,13 @@ export class SafetyGate {
 	}
 
 	/**
+	 * Get current configuration (read-only)
+	 */
+	getConfig(): Readonly<SafetyGateConfig> {
+		return { ...this.config }
+	}
+
+	/**
 	 * Find a matching rule for an action
 	 */
 	private findMatchingRule(action: SafetyAction): SafetyRule | undefined {

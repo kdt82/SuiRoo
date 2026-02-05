@@ -836,6 +836,9 @@ importers:
       '@roo-code/types':
         specifier: workspace:^
         version: link:../packages/types
+      '@suiroo/core':
+        specifier: workspace:^
+        version: link:../packages/suiroo-core
       '@vscode/codicons':
         specifier: ^0.0.36
         version: 0.0.36

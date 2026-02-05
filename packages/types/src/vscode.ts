@@ -47,6 +47,11 @@ export const commandIds = [
 	"acceptInput",
 	"focusPanel",
 	"toggleAutoApprove",
+
+	// SuiRoo commands
+	"suiroo.startWizard",
+	"suiroo.projectDoctor",
+	"suiroo.safetyGate",
 ] as const
 
 export type CommandId = (typeof commandIds)[number]

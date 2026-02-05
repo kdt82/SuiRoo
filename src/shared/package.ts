@@ -9,7 +9,9 @@ import { publisher, name, version } from "../package.json"
 export const Package = {
 	publisher,
 	name: process.env.PKG_NAME || name,
+	// Legacy command prefix for backward compatibility with roo-cline commands
+	legacyCommandPrefix: "roo-cline",
 	version: process.env.PKG_VERSION || version,
-	outputChannel: process.env.PKG_OUTPUT_CHANNEL || "Roo-Code",
+	outputChannel: process.env.PKG_OUTPUT_CHANNEL || "SuiRoo",
 	sha: process.env.PKG_SHA,
 } as const
