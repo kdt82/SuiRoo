@@ -5,7 +5,7 @@
  * Includes installation detection, command templates, and step-by-step workflows.
  */
 
-import type { CLICommand, CLIExample, WalrusWorkflow, WorkflowStep, WalrusNetwork } from "./types"
+import type { CLICommand, WalrusWorkflow, WalrusNetwork } from "./types"
 
 /**
  * Walrus CLI installation commands by platform
