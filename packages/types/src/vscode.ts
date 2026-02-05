@@ -52,6 +52,7 @@ export const commandIds = [
 	"suiroo.startWizard",
 	"suiroo.projectDoctor",
 	"suiroo.safetyGate",
+	"suiroo.walrusGuide",
 ] as const
 
 export type CommandId = (typeof commandIds)[number]

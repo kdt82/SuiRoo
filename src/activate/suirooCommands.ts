@@ -13,6 +13,8 @@ import {
 	ProjectDoctor,
 	SafetyGate,
 	MAIN_WIZARD_FLOW,
+	generateWalrusGuide,
+	getWalrusQuickAnswer,
 	type WizardQuestion,
 	type WizardOutput,
 	type WizardOption,
@@ -174,6 +176,103 @@ export async function openSafetyGateSettings(outputChannel: vscode.OutputChannel
 		vscode.window.showInformationMessage(
 			"Safety Gate settings can be configured in your workspace settings.json under 'suiroo.safetyGate'.",
 		)
+	}
+}
+
+/**
+ * Show the Walrus Guide - educational content about Walrus decentralized storage
+ */
+export async function showWalrusGuide(outputChannel: vscode.OutputChannel): Promise<void> {
+	outputChannel.appendLine("[SuiRoo] Opening Walrus Guide...")
+
+	// Ask user for guide options
+	const focusArea = await vscode.window.showQuickPick(
+		[
+			{ label: "$(book) Full Guide", description: "Concepts, CLI, and SDK", value: "all" as const },
+			{
+				label: "$(lightbulb) Concepts Only",
+				description: "Learn what Walrus is and how it works",
+				value: "concepts" as const,
+			},
+			{ label: "$(terminal) CLI Quickstart", description: "Command-line workflows", value: "cli" as const },
+			{
+				label: "$(code) SDK Integration",
+				description: "TypeScript/JavaScript code examples",
+				value: "sdk" as const,
+			},
+		],
+		{
+			title: "🦭 Walrus Guide",
+			placeHolder: "What would you like to learn about?",
+		},
+	)
+
+	if (!focusArea) {
+		return
+	}
+
+	// Ask about technical detail level
+	const showTechnical = await vscode.window.showQuickPick(
+		[
+			{ label: "$(person) Beginner-friendly", description: "Simple explanations", value: false },
+			{ label: "$(tools) Show technical details", description: "Include advanced info", value: true },
+		],
+		{
+			title: "Detail Level",
+			placeHolder: "How much technical detail?",
+		},
+	)
+
+	if (showTechnical === undefined) {
+		return
+	}
+
+	// Generate the guide
+	const guide = generateWalrusGuide({
+		focusArea: focusArea.value,
+		showTechnicalDetails: showTechnical.value,
+		userLevel: showTechnical.value ? "intermediate" : "beginner",
+	})
+
+	// Show in a new document
+	const doc = await vscode.workspace.openTextDocument({
+		content: guide.rawContent,
+		language: "markdown",
+	})
+	await vscode.window.showTextDocument(doc, { preview: true })
+
+	vscode.window.showInformationMessage("🦭 Walrus Guide opened! Scroll through to learn about decentralized storage.")
+}
+
+/**
+ * Quick answer command - inline Walrus FAQ
+ */
+export async function walrusQuickAnswer(outputChannel: vscode.OutputChannel): Promise<void> {
+	const question = await vscode.window.showQuickPick(
+		[
+			{ label: "What is Walrus?", value: "what-is-walrus" as const },
+			{ label: "How do I store data?", value: "how-to-store" as const },
+			{ label: "How do I read data?", value: "how-to-read" as const },
+			{ label: "How much does it cost?", value: "cost" as const },
+			{ label: "Walrus vs IPFS?", value: "vs-ipfs" as const },
+		],
+		{
+			title: "🦭 Walrus Quick Answer",
+			placeHolder: "What do you want to know?",
+		},
+	)
+
+	if (!question) {
+		return
+	}
+
+	const answer = getWalrusQuickAnswer(question.value)
+
+	// Show as information message with option to see full guide
+	const action = await vscode.window.showInformationMessage(answer, { modal: true }, "Open Full Guide")
+
+	if (action === "Open Full Guide") {
+		await showWalrusGuide(outputChannel)
 	}
 }
 

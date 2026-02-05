@@ -185,6 +185,11 @@
 				"command": "suiroo.safetyGate",
 				"title": "%command.suiroo.safetyGate.title%",
 				"category": "SuiRoo"
+			},
+			{
+				"command": "suiroo.walrusGuide",
+				"title": "%command.suiroo.walrusGuide.title%",
+				"category": "SuiRoo"
 			}
 		],
 		"menus": {

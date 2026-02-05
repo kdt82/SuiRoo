@@ -17,6 +17,9 @@ export * from "./registry"
 // Mentor - Best practice rules and teaching content
 export * from "./mentor"
 
+// Walrus - Decentralized storage education and workflows
+export * from "./walrus"
+
 // Core types (re-export selectively to avoid conflicts)
 export type {
 	SuiNetwork,
